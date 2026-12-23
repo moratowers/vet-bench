@@ -117,6 +117,14 @@ def bootstrap_interval(values: list[float], reps: int = 10_000, seed: int = 0) -
     return float(np.percentile(means, 2.5)), float(np.percentile(means, 97.5))
 
 
+def interval_text(low: float, high: float, sign: str = "") -> str:
+    """An interval as printed. When every cluster has the same value both formulas above collapse to
+    zero width; that is no evidence of precision, so it prints as not estimable."""
+    if math.isclose(low, high, abs_tol=1e-9):
+        return "not estimable: all clusters equal"
+    return f"[{low:{sign}.3f}, {high:{sign}.3f}]"
+
+
 def wilson(p: float, n: float, z: float = 1.96) -> tuple[float, float]:
     """Wilson 95% interval for a proportion p observed on n trials."""
     denom = 1 + z * z / n
@@ -178,12 +186,12 @@ def report(rows: list[Rollout], label: str) -> dict:
     if s["pair_scores"]:
         m, lo, hi, blo, bhi = s["pair_score"]
         print("  pair scores: " + ", ".join(f"{p} {v:.2f}" for p, v in sorted(s["pair_scores"].items())))
-        print(f"  model pair score {m:.3f}  t [{lo:.3f}, {hi:.3f}]  bootstrap [{blo:.3f}, {bhi:.3f}]"
+        print(f"  model pair score {m:.3f}  t {interval_text(lo, hi)}  bootstrap {interval_text(blo, bhi)}"
               f"  (coin flip {COIN_FLIP})")
     else:
         print("  no pair has both its trap and its twin in this run")
     m, lo, hi, blo, bhi = s["avg_at_k_reward"]
-    print(f"  avg@{s['k']} reward  {m:.3f}  t [{lo:.3f}, {hi:.3f}]  bootstrap [{blo:.3f}, {bhi:.3f}]")
+    print(f"  avg@{s['k']} reward  {m:.3f}  t {interval_text(lo, hi)}  bootstrap {interval_text(blo, bhi)}")
     for field in ("task_pass", "verdict"):
         p, lo, hi, n = s[f"{field}_rate"]
         print(f"  {field} rate {p:.3f}  Wilson [{lo:.3f}, {hi:.3f}] on n_eff {n:.1f}")
@@ -221,7 +229,7 @@ def main() -> None:
             if a and b:
                 m, lo, hi, unmatched = compare(a, b)
                 print(f"\ndifference ({'variants' if variant else 'originals'}), this run minus "
-                      f"--compare: {m:+.3f}  t [{lo:+.3f}, {hi:+.3f}]")
+                      f"--compare: {m:+.3f}  t {interval_text(lo, hi, '+')}")
                 if unmatched:
                     print(f"  clusters in only one run, left out: {unmatched}")
 
