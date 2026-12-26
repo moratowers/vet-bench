@@ -1,4 +1,10 @@
 {
- "sha256": "627f1204a45e65e3f6c49fdcbf2111064ecc0997f256a461ebe88b8f5195ac13",
- "live_audit": null
+ "published": {
+  "sha256": "627f1204a45e65e3f6c49fdcbf2111064ecc0997f256a461ebe88b8f5195ac13",
+  "live_audit": null
+ },
+ "next": {
+  "sha256": "6f3ce7a4fa25929e26871dc62c0f86758cdeec448f21f34e967ceae79abe1403",
+  "live_audit": null
+ }
 }

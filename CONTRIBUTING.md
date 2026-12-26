@@ -29,7 +29,7 @@ python3.11 -m venv .venv
 
 ## Changing what the judge is sent
 
-A test locks the whole judge prompt (`judge_audit/prompt_lock.json`), not only the brief. If it fails, any live audit of the judge is out of date. See `judge_audit/README.md`.
+A test locks the whole judge prompt (`judge_audit/prompt_lock.json`), not only the brief, for the published wording and the next one. If it fails, any live audit of the judge is out of date. See `judge_audit/README.md`.
 
 ## Reporting a problem
 
