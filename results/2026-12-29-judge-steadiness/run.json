@@ -1,0 +1,7 @@
+{
+ "ended": "complete",
+ "model": "anthropic/claude-opus-4.8",
+ "base_url": "https://api.pinference.ai/api/v1",
+ "prompt_sha256": "627f1204a45e65e3f6c49fdcbf2111064ecc0997f256a461ebe88b8f5195ac13",
+ "calls_sha256": "d2a33184f7d30dcf05f88cae735090fab2a9f1b73c995c81124ed9b9bc0a78bd"
+}
