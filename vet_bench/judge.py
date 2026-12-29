@@ -142,6 +142,7 @@ def parse_marks(text: str, expected_ids: list[str]) -> list[Mark]:
 def plain(text: str) -> str:
     """Lower case, one space between words, no markdown marks, straight quotes."""
     text = text.translate(str.maketrans({"\u2019": "'", "\u2018": "'", "\u201c": '"', "\u201d": '"', "\u2212": "-"}))
+    text = re.sub(r"(^|\s)[-+](?=\s+[^\s\d$]|\s*$)", " ", text)  # bullets, so that a quote may join two of them
     return " ".join(re.sub(r"[*`_#|]", "", text).split()).lower()
 
 

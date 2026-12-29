@@ -92,6 +92,7 @@ def test_a_quote_that_is_not_in_the_answer_is_caught():
     for quote in ("4,200 of 9,800 markets", "unfinished ... spread across the month", "", "..."):
         assert not is_quoted(quote, answer)
     assert not is_quoted("(empty)", "")
+    assert is_quoted("It ran. It passed.", "- It ran.\n- It passed.") and not is_quoted("It is 2 cents", "It is - 2 cents")
 
 
 @pytest.mark.parametrize("name", PLANTED)
